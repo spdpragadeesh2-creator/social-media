@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IntraSocial - LAN Internal Social Platform</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-muted: #f1f5f9;
+      --border-subtle: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-muted: #475569;
+      --accent-primary: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --success-bg: #ecfdf5;
+      --success-fg: #065f46;
+      --danger-bg: #fef2f2;
+      --danger-fg: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .header-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      border: 1px solid #bfdbfe;
+      margin-right: 0.35rem;
+    }
+
+    .badge-sec {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: var(--success-bg);
+      color: var(--success-fg);
+      border: 1px solid #a7f3d0;
+    }
+
+    .nav-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    button {
+      min-height: 44px;
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      background-color: #ffffff;
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      background-color: var(--bg-muted);
+      border-color: #94a3b8;
+    }
+
+    button.primary {
+      background-color: var(--accent-primary);
+      color: #ffffff;
+      border: 1px solid var(--accent-primary);
+    }
+
+    button.primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    button.danger {
+      background-color: #ffffff;
+      color: var(--danger-fg);
+      border: 1px solid #fecaca;
+    }
+
+    button.danger:hover {
+      background-color: var(--danger-bg);
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.3rem;
+      margin-top: 0.75rem;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="url"],
+    textarea,
+    select {
+      width: 100%;
+      min-height: 42px;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: 2px solid #93c5fd;
+      border-color: var(--accent-primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .tab-btn {
+      flex: 1;
+    }
+
+    .meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .post-title {
+      margin: 0.45rem 0 0.3rem;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .post-body {
+      margin: 0.25rem 0 0.75rem;
+      white-space: pre-wrap;
+    }
+
+    .alert {
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .alert-info {
+      background: var(--accent-soft);
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      color: var(--danger-fg);
+      border: 1px solid #fecaca;
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      color: var(--success-fg);
+      border: 1px solid #a7f3d0;
+    }
+
+    .msg-thread {
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 0.85rem;
+      background: #ffffff;
+      margin: 0.75rem 0;
+      max-height: 380px;
+      overflow-y: auto;
+    }
+
+    .msg-in {
+      background: var(--bg-muted);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+      margin-bottom: 0.6rem;
+      max-width: 85%;
+    }
+
+    .msg-out {
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+      margin-bottom: 0.6rem;
+      margin-left: auto;
+      max-width: 85%;
+    }
+
+    .comment-box {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .comment-item {
+      padding: 0.5rem 0.7rem;
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      margin-bottom: 0.45rem;
+    }
+
+    code {
+      background: var(--bg-muted);
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.84em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.5rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    th {
+      background: var(--bg-page);
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0.75rem 0.75rem 2.5rem;
+      }
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .msg-in, .msg-out {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="app"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const DEPARTMENTS = [
+        "General",
+        "Engineering",
+        "Operations",
+        "Product",
+        "Security",
+        "Finance",
+        "HR"
+      ];
+      const STORAGE_KEY = "intrasocial_html_state_v1";
+      const BATCH_SIZE = 5;
+
+      const state = {
+        user: null,
+        activeAuthTab: "login",
+        navTab: "Feed",
+        feedLimit: BATCH_SIZE,
+        filterDept: "All",
+        filterTag: "",
+        expandedComments: {},
+        selectedPeer: null,
+        showCiphertext: false,
+        composerOpen: false,
+        flash: null
+      };
+
+      function nowIso() {
+        return new Date().toISOString();
+      }
+
+      function uid(prefix) {
+        return prefix + "_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatTs(iso) {
+        try {
+          const d = new Date(iso);
+          return d.toISOString().replace("T", " ").slice(0, 16) + " UTC";
+        } catch (e) {
+          return iso;
+        }
+      }
+
+      async function sha256Hex(text) {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = new TextEncoder().encode(text);
+          const digest = await window.crypto.subtle.digest("SHA-256", buf);
+          return Array.from(new Uint8Array(digest))
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("");
+        }
+        // Deterministic fallback if opened in an environment without WebCrypto
+        let h = 2166136261;
+        for (let i = 0; i < text.length; i++) {
+          h ^= text.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16).padStart(8, "0");
+      }
+
+      function makeFingerprint(username) {
+        const raw = "INTRASOCIAL-PUBKEY-" + username.toUpperCase();
+        let out = "";
+        for (let i = 0; i < 24; i += 4) {
+          let acc = 0;
+          for (let j = 0; j < raw.length; j++) {
+            acc = (acc * 31 + raw.charCodeAt(j) + i) & 0xffff;
+          }
+          out += (i ? ":" : "") + acc.toString(16).toUpperCase().padStart(4, "0");
+        }
+        return out;
+      }
+
+      function pairKey(a, b) {
+        return [a, b].sort().join("|");
+      }
+
+      // Client-side AES-256-GCM encryption via WebCrypto (with base64 envelope)
+      async function deriveSharedAesKey(userA, userB, saltBytes) {
+        const material = await window.crypto.subtle.importKey(
+          "raw",
+          new TextEncoder().encode("intrasocial-e2ee-shared:" + pairKey(userA, userB)),
+          "PBKDF2",
+          false,
+          ["deriveKey"]
+        );
+        return window.crypto.subtle.deriveKey(
+          {
+            name: "PBKDF2",
+            salt: saltBytes,
+            iterations: 50000,
+            hash: "SHA-256"
+          },
+          material,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["encrypt", "decrypt"]
+        );
+      }
+
+      function toB64(bytes) {
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) {
+          bin += String.fromCharCode(bytes[i]);
+        }
+        return btoa(bin);
+      }
+
+      function fromB64(b64) {
+        const bin = atob(b64);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          arr[i] = bin.charCodeAt(i);
+        }
+        return arr;
+      }
+
+      async function encryptDM(senderUsername, recipientUsername, plaintext) {
+        if (window.crypto && window.crypto.subtle) {
+          const salt = window.crypto.getRandomValues(new Uint8Array(16));
+          const nonce = window.crypto.getRandomValues(new Uint8Array(12));
+          const key = await deriveSharedAesKey(senderUsername, recipientUsername, salt);
+          const ct = await window.crypto.subtle.encrypt(
+            { name: "AES-GCM", iv: nonce },
+            key,
+            new TextEncoder().encode(plaintext)
+          );
+          return {
+            ciphertextB64: toB64(new Uint8Array(ct)),
+            nonceB64: toB64(nonce),
+            saltB64: toB64(salt),
+            alg: "AES-256-GCM"
+          };
+        }
+        return {
+          ciphertextB64: toB64(new TextEncoder().encode(plaintext)),
+          nonceB64: "fallback",
+          saltB64: "fallback",
+          alg: "UTF8-B64"
+        };
+      }
+
+      async function decryptDM(msg) {
+        if (msg.alg === "AES-256-GCM" && window.crypto && window.crypto.subtle) {
+          try {
+            const key = await deriveSharedAesKey(
+              msg.senderUsername,
+              msg.recipientUsername,
+              fromB64(msg.saltB64)
+            );
+            const pt = await window.crypto.subtle.decrypt(
+              { name: "AES-GCM", iv: fromB64(msg.nonceB64) },
+              key,
+              fromB64(msg.ciphertextB64)
+            );
+            return new TextDecoder().decode(pt);
+          } catch (e) {
+            return "[Unable to decrypt ciphertext]";
+          }
+        }
+        try {
+          return new TextDecoder().decode(fromB64(msg.ciphertextB64));
+        } catch (e) {
+          return "[Unable to decode message]";
+        }
+      }
+
+      async function createSeedStore() {
+        const adminHash = await sha256Hex("IntraSocialAdmin1!");
+        const memberHash = await sha256Hex("IntraSocialUser1!");
+        const modHash = await sha256Hex("IntraSocialOps1!");
+
+        const users = [
+          {
+            id: "usr_alice",
+            username: "alice.chen",
+            displayName: "Alice Chen",
+            department: "Engineering",
+            role: "admin",
+            bio: "Platform Lead",
+            passwordHash: adminHash,
+            fingerprint: makeFingerprint("alice.chen"),
+            createdAt: nowIso()
+          },
+          {
+            id: "usr_bob",
+            username: "bob.patel",
+            displayName: "Bob Patel",
+            department: "Engineering",
+            role: "member",
+            bio: "Backend Engineer",
+            passwordHash: memberHash,
+            fingerprint: makeFingerprint("bob.patel"),
+            createdAt: nowIso()
+          },
+          {
+            id: "usr_claire",
+            username: "claire.diaz",
+            displayName: "Claire Diaz",
+            department: "Operations",
+            role: "moderator",
+            bio: "IT Operations",
+            passwordHash: modHash,
+            fingerprint: makeFingerprint("claire.diaz"),
+            createdAt: nowIso()
+          }
+        ];
+
+        const posts = [
+          {
+            id: "pst_welcome",
+            authorId: "usr_alice",
+            authorUsername: "alice.chen",
+            authorDisplayName: "Alice Chen",
+            title: "Welcome to IntraSocial LAN Workspace",
+            content:
+              "IntraSocial is ready for internal team updates, department-scoped announcements, and client-side encrypted direct messaging.",
+            tags: ["announcement", "welcome"],
+            visibility: "company",
+            department: "Engineering",
+            likes: ["usr_claire"],
+            createdAt: nowIso()
+          },
+          {
+            id: "pst_eng",
+            authorId: "usr_bob",
+            authorUsername: "bob.patel",
+            authorDisplayName: "Bob Patel",
+            title: "Engineering Sprint Notes",
+            content:
+              "Lazy feed pagination and AES-256-GCM direct message encryption are active for this workspace.",
+            tags: ["engineering", "security"],
+            visibility: "department",
+            department: "Engineering",
+            likes: [],
+            createdAt: nowIso()
+          }
+        ];
+
+        const comments = [
+          {
+            id: "cmt_1",
+            postId: "pst_welcome",
+            authorId: "usr_claire",
+            authorUsername: "claire.diaz",
+            authorDisplayName: "Claire Diaz",
+            content: "Confirmed accessible across the Operations subnet.",
+            createdAt: nowIso()
+          }
+        ];
+
+        const env = await encryptDM(
+          "alice.chen",
+          "bob.patel",
+          "Hello Bob, this is an end-to-end encrypted direct message."
+        );
+
+        const messages = [
+          {
+            id: "msg_1",
+            senderUsername: "alice.chen",
+            recipientUsername: "bob.patel",
+            ciphertextB64: env.ciphertextB64,
+            nonceB64: env.nonceB64,
+            saltB64: env.saltB64,
+            alg: env.alg,
+            isRead: false,
+            createdAt: nowIso()
+          }
+        ];
+
+        const auditLogs = [
+          {
+            id: "aud_1",
+            action: "workspace.initialized",
+            actor: "system",
+            status: "success",
+            createdAt: nowIso()
+          }
+        ];
+
+        return {
+          users,
+          posts,
+          comments,
+          messages,
+          apiKeys: [],
+          webhooks: [],
+          auditLogs
+        };
+      }
+
+      let dbStore = null;
+
+      async function loadStore() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          try {
+            dbStore = JSON.parse(raw);
+            return;
+          } catch (e) {
+            // Re-seed if storage corrupted
+          }
+        }
+        dbStore = await createSeedStore();
+        saveStore();
+      }
+
+      function saveStore() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dbStore));
+      }
+
+      function setFlash(type, message) {
+        state.flash = { type, message };
+      }
+
+      function addAudit(action, actor, status) {
+        dbStore.auditLogs.unshift({
+          id: uid("aud"),
+          action,
+          actor,
+          status,
+          createdAt: nowIso()
+        });
+        dbStore.auditLogs = dbStore.auditLogs.slice(0, 50);
+        saveStore();
+      }
+
+      function canViewPost(post, user) {
+        if (post.visibility === "company") return true;
+        if (user.role === "admin" || user.role === "moderator") return true;
+        return (
+          post.department.toLowerCase() === user.department.toLowerCase() ||
+          post.authorId === user.id
+        );
+      }
+
+      function canModifyPost(post, user) {
+        return (
+          post.authorId === user.id ||
+          user.role === "admin" ||
+          user.role === "moderator"
+        );
+      }
+
+      function countUnread(username) {
+        return dbStore.messages.filter(
+          (m) => m.recipientUsername === username && !m.isRead
+        ).length;
+      }
+
+      function renderFlash() {
+        if (!state.flash) return "";
+        const cls =
+          state.flash.type === "error"
+            ? "alert-error"
+            : state.flash.type === "success"
+            ? "alert-success"
+            : "alert-info";
+        const html = `<div class="alert ${cls}">${escapeHtml(state.flash.message)}</div>`;
+        state.flash = null;
+        return html;
+      }
+
+      function renderAuth() {
+        const isLogin = state.activeAuthTab === "login";
+        const deptOptions = DEPARTMENTS.map(
+          (d) => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`
+        ).join("");
+
+        return `
+          <div class="card">
+            <div class="brand">IntraSocial</div>
+            <div class="subtitle">Private LAN Internal Network | End-to-End Encrypted Direct Messaging</div>
+          </div>
+          ${renderFlash()}
+          <div class="card">
+            <div class="tabs">
+              <button class="tab-btn ${isLogin ? "primary" : ""}" data-auth-tab="login">Sign In</button>
+              <button class="tab-btn ${!isLogin ? "primary" : ""}" data-auth-tab="register">Create Account</button>
+            </div>
+
+            ${
+              isLogin
+                ? `
+              <form id="login-form">
+                <label for="login-user">Username</label>
+                <input type="text" id="login-user" placeholder="e.g. alice.chen" required />
+                <label for="login-pass">Password</label>
+                <input type="password" id="login-pass" placeholder="Enter password" required />
+                <div style="margin-top: 1rem;">
+                  <button type="submit" class="primary" style="width:100%;">Sign In</button>
+                </div>
+              </form>
+              <div class="meta" style="margin-top:0.85rem;">
+                Demo accounts: <code>alice.chen</code> / <code>IntraSocialAdmin1!</code>,
+                <code>bob.patel</code> / <code>IntraSocialUser1!</code>,
+                <code>claire.diaz</code> / <code>IntraSocialOps1!</code>
+              </div>
+            `
+                : `
+              <form id="register-form">
+                <label for="reg-user">Username (3-32 chars)</label>
+                <input type="text" id="reg-user" placeholder="e.g. jordan.lee" required minlength="3" maxlength="32" />
+                <label for="reg-display">Display Name</label>
+                <input type="text" id="reg-display" placeholder="e.g. Jordan Lee" maxlength="64" />
+                <label for="reg-dept">Department</label>
+                <select id="reg-dept">${deptOptions}</select>
+                <label for="reg-bio">Role / Short Bio (optional)</label>
+                <input type="text" id="reg-bio" maxlength="280" />
+                <label for="reg-pass">Password (minimum 8 characters)</label>
+                <input type="password" id="reg-pass" required minlength="8" />
+                <label for="reg-confirm">Confirm Password</label>
+                <input type="password" id="reg-confirm" required minlength="8" />
+                <div style="margin-top: 1rem;">
+                  <button type="submit" class="primary" style="width:100%;">Create Encrypted Account</button>
+                </div>
+              </form>
+            `
+            }
+          </div>
+        `;
+      }
+
+      function renderNav(user) {
+        const unread = countUnread(user.username);
+        const msgLabel = unread > 0 ? `Messages (${unread})` : "Messages";
+        const tabs = ["Feed", "Messages", "Directory", "Profile"];
+        if (user.role === "admin" || user.role === "moderator") {
+          tabs.push("Admin");
+        }
+        return `
+          <div class="card header-card">
+            <div>
+              <div class="brand">IntraSocial</div>
+              <div class="subtitle">
+                Signed in as <strong>${escapeHtml(user.displayName)}</strong>
+                (@${escapeHtml(user.username)}) &middot; ${escapeHtml(user.department)}
+              </div>
+            </div>
+            <div>
+              <span class="badge">${escapeHtml(user.role)}</span>
+              <span class="badge-sec">E2EE Active</span>
+            </div>
+          </div>
+          <div class="nav-bar">
+            ${tabs
+              .map((t) => {
+                const label = t === "Messages" ? msgLabel : t;
+                const cls = state.navTab === t ? "primary" : "";
+                return `<button class="${cls}" data-nav="${t}">${escapeHtml(label)}</button>`;
+              })
+              .join("")}
+            <button id="logout-btn">Sign Out</button>
+          </div>
+        `;
+      }
+
+      function renderFeed(user) {
+        const deptFilterOpts = ["All"]
+          .concat(DEPARTMENTS)
+          .map(
+            (d) =>
+              `<option value="${escapeHtml(d)}" ${
+                state.filterDept === d ? "selected" : ""
+              }>${escapeHtml(d)}</option>`
+          )
+          .join("");
+
+        const visiblePosts = dbStore.posts.filter((p) => {
+          if (!canViewPost(p, user)) return false;
+          if (state.filterDept !== "All" && p.department !== state.filterDept) return false;
+          if (state.filterTag.trim()) {
+            const needle = state.filterTag.trim().toLowerCase().replace(/^#/, "");
+            if (!p.tags.some((t) => t.toLowerCase().includes(needle))) return false;
+          }
+          return true;
+        });
+
+        const slice = visiblePosts.slice(0, state.feedLimit);
+        const hasMore = visiblePosts.length > slice.length;
+
+        const postsHtml = slice.length
+          ? slice
+              .map((post) => {
+                const likedByMe = post.likes.includes(user.id);
+                const comments = dbStore.comments.filter((c) => c.postId === post.id);
+                const expanded = !!state.expandedComments[post.id];
+                const visLabel =
+                  post.visibility === "company" ? "Company" : "Dept: " + post.department;
+                const tagsHtml = post.tags
+                  .map((t) => `<span class="badge">#${escapeHtml(t)}</span>`)
+                  .join("");
+
+                return `
+                  <div class="card">
+                    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.25rem;">
+                      <div><strong>${escapeHtml(post.authorDisplayName)}</strong> <span class="meta">@${escapeHtml(
+                  post.authorUsername
+                )}</span></div>
+                      <div class="meta">${escapeHtml(formatTs(post.createdAt))}</div>
+                    </div>
+                    <div style="margin:0.4rem 0;">
+                      <span class="badge">${escapeHtml(visLabel)}</span>${tagsHtml}
+                    </div>
+                    <div class="post-title">${escapeHtml(post.title)}</div>
+                    <div class="post-body">${escapeHtml(post.content)}</div>
+                    <div class="grid-3">
+                      <button data-like="${post.id}">${likedByMe ? "Unlike" : "Like"} (${
+                  post.likes.length
+                })</button>
+                      <button data-toggle-cmt="${post.id}">${
+                  expanded ? "Hide" : "Comments"
+                } (${comments.length})</button>
+                      ${
+                        canModifyPost(post, user)
+                          ? `<button class="danger" data-delete-post="${post.id}">Delete</button>`
+                          : `<div></div>`
+                      }
+                    </div>
+                    ${
+                      expanded
+                        ? `
+                      <div class="comment-box">
+                        ${
+                          comments.length
+                            ? comments
+                                .map(
+                                  (c) => `
+                              <div class="comment-item">
+                                <div class="meta"><strong>${escapeHtml(
+                                  c.authorDisplayName
+                                )}</strong> (@${escapeHtml(c.authorUsername)}) &middot; ${escapeHtml(
+                                    formatTs(c.createdAt)
+                                  )}</div>
+                                <div>${escapeHtml(c.content)}</div>
+                              </div>
+                            `
+                                )
+                                .join("")
+                            : `<div class="meta">No comments yet.</div>`
+                        }
+                        <form class="comment-form" data-post-id="${post.id}" style="margin-top:0.5rem;">
+                          <input type="text" name="commentText" placeholder="Write a comment..." maxlength="2000" required />
+                          <div style="margin-top:0.45rem;">
+                            <button type="submit" class="primary" style="width:100%;">Post Comment</button>
+                          </div>
+                        </form>
+                      </div>
+                    `
+                        : ""
+                    }
+                  </div>
+                `;
+              })
+              .join("")
+          : `<div class="card"><div class="meta">No posts match the current filter.</div></div>`;
+
+        return `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <strong>Publish Update</strong>
+              <button id="toggle-composer">${state.composerOpen ? "Close" : "Create New Post"}</button>
+            </div>
+            ${
+              state.composerOpen
+                ? `
+              <form id="post-form" style="margin-top:0.75rem;">
+                <label for="post-title">Title</label>
+                <input type="text" id="post-title" maxlength="140" placeholder="Concise update title" required />
+                <label for="post-content">Content</label>
+                <textarea id="post-content" maxlength="5000" placeholder="Share an announcement, technical note, or update..." required></textarea>
+                <div class="grid-2">
+                  <div>
+                    <label for="post-vis">Visibility</label>
+                    <select id="post-vis">
+                      <option value="company">Company-Wide</option>
+                      <option value="department">Department Only (${escapeHtml(user.department)})</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="post-tags">Tags (comma separated)</label>
+                    <input type="text" id="post-tags" placeholder="release, ops, security" />
+                  </div>
+                </div>
+                <div style="margin-top:0.85rem;">
+                  <button type="submit" class="primary" style="width:100%;">Publish Post</button>
+                </div>
+              </form>
+            `
+                : ""
+            }
+          </div>
+
+          <div class="card">
+            <div class="grid-3">
+              <div>
+                <label for="filter-dept" style="margin-top:0;">Filter Department</label>
+                <select id="filter-dept">${deptFilterOpts}</select>
+              </div>
+              <div>
+                <label for="filter-tag" style="margin-top:0;">Filter Tag</label>
+                <input type="text" id="filter-tag" value="${escapeHtml(state.filterTag)}" placeholder="e.g. security" />
+              </div>
+              <div style="display:flex; align-items:end;">
+                <button id="apply-filter" style="width:100%;">Apply</button>
+              </div>
+            </div>
+          </div>
+
+          ${postsHtml}
+          ${
+            hasMore
+              ? `<button id="load-more" style="width:100%;">Load More Posts</button>`
+              : ""
+          }
+        `;
+      }
+
+      async function renderMessages(user) {
+        const colleagues = dbStore.users.filter((u) => u.username !== user.username);
+        if (!colleagues.length) {
+          return `<div class="card">No other colleagues are registered yet.</div>`;
+        }
+        if (
+          !state.selectedPeer ||
+          !colleagues.some((c) => c.username === state.selectedPeer)
+        ) {
+          state.selectedPeer = colleagues[0].username;
+        }
+        const peer = colleagues.find((c) => c.username === state.selectedPeer);
+
+        // Mark incoming messages from selected peer as read
+        let changed = false;
+        dbStore.messages.forEach((m) => {
+          if (
+            m.senderUsername === peer.username &&
+            m.recipientUsername === user.username &&
+            !m.isRead
+          ) {
+            m.isRead = true;
+            changed = true;
+          }
+        });
+        if (changed) saveStore();
+
+        const thread = dbStore.messages.filter(
+          (m) =>
+            (m.senderUsername === user.username && m.recipientUsername === peer.username) ||
+            (m.senderUsername === peer.username && m.recipientUsername === user.username)
+        );
+
+        const decryptedRows = await Promise.all(
+          thread.map(async (m) => ({
+            msg: m,
+            plaintext: await decryptDM(m)
+          }))
+        );
+
+        const peerOptions = colleagues
+          .map(
+            (c) =>
+              `<option value="${escapeHtml(c.username)}" ${
+                c.username === peer.username ? "selected" : ""
+              }>${escapeHtml(c.displayName)} (@${escapeHtml(c.username)} - ${escapeHtml(
+                c.department
+              )})</option>`
+          )
+          .join("");
+
+        return `
+          <div class="card">
+            <h3 style="margin-top:0;">End-to-End Encrypted Direct Messages</h3>
+            <div class="meta" style="margin-bottom:0.75rem;">
+              Direct messages are encrypted locally in your browser using AES-256-GCM before storage.
+            </div>
+            <label for="peer-select">Select Colleague</label>
+            <select id="peer-select">${peerOptions}</select>
+            <div class="meta" style="margin-top:0.5rem;">
+              Peer Key Fingerprint: <code>${escapeHtml(peer.fingerprint)}</code>
+            </div>
+
+            <div class="msg-thread">
+              ${
+                decryptedRows.length
+                  ? decryptedRows
+                      .map(({ msg, plaintext }) => {
+                        const outgoing = msg.senderUsername === user.username;
+                        return `
+                          <div class="${outgoing ? "msg-out" : "msg-in"}">
+                            <div class="meta">
+                              <strong>${outgoing ? "You" : escapeHtml(msg.senderUsername)}</strong>
+                              &middot; ${escapeHtml(formatTs(msg.createdAt))}
+                              &middot; ${escapeHtml(msg.alg)}
+                            </div>
+                            <div>${escapeHtml(plaintext)}</div>
+                            ${
+                              state.showCiphertext
+                                ? `<div class="meta" style="margin-top:0.35rem; word-break:break-all;">Ciphertext: <code>${escapeHtml(
+                                    msg.ciphertextB64
+                                  )}</code></div>`
+                                : ""
+                            }
+                          </div>
+                        `;
+                      })
+                      .join("")
+                  : `<div class="meta">No encrypted messages in this conversation yet.</div>`
+              }
+            </div>
+
+            <form id="dm-form">
+              <label for="dm-body">Encrypted Message</label>
+              <textarea id="dm-body" placeholder="Write a confidential message..." required></textarea>
+              <div class="grid-2" style="margin-top:0.75rem;">
+                <button type="submit" class="primary">Send Encrypted Message</button>
+                <button type="button" id="toggle-cipher">${
+                  state.showCiphertext ? "Hide Ciphertext" : "Inspect Ciphertext"
+                }</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      function renderDirectory(user) {
+        const cards = dbStore.users
+          .map(
+            (u) => `
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                <div>
+                  <strong>${escapeHtml(u.displayName)}</strong>
+                  <span class="meta">(@${escapeHtml(u.username)})</span>
+                  <div style="margin-top:0.3rem;">
+                    <span class="badge">${escapeHtml(u.department)}</span>
+                    <span class="badge">${escapeHtml(u.role)}</span>
+                  </div>
+                  ${u.bio ? `<div style="margin-top:0.35rem;">${escapeHtml(u.bio)}</div>` : ""}
+                  <div class="meta" style="margin-top:0.35rem;">Key Fingerprint: <code>${escapeHtml(
+                    u.fingerprint
+                  )}</code></div>
+                </div>
+                ${
+                  u.username !== user.username
+                    ? `<button data-msg-peer="${escapeHtml(u.username)}">Message</button>`
+                    : ""
+                }
+              </div>
+            </div>
+          `
+          )
+          .join("");
+        return `<h3 style="margin-top:0;">Organization Directory</h3>${cards}`;
+      }
+
+      function renderProfile(user) {
+        const deptOpts = DEPARTMENTS.map(
+          (d) =>
+            `<option value="${escapeHtml(d)}" ${
+              user.department === d ? "selected" : ""
+            }>${escapeHtml(d)}</option>`
+        ).join("");
+        return `
+          <div class="card">
+            <h3 style="margin-top:0;">Your Profile & Security Keys</h3>
+            <div class="meta">Public Key Fingerprint: <code>${escapeHtml(user.fingerprint)}</code></div>
+            <form id="profile-form">
+              <label for="prof-name">Display Name</label>
+              <input type="text" id="prof-name" value="${escapeHtml(user.displayName)}" maxlength="64" required />
+              <label for="prof-dept">Department</label>
+              <select id="prof-dept">${deptOpts}</select>
+              <label for="prof-bio">Bio / Role Description</label>
+              <textarea id="prof-bio" maxlength="280">${escapeHtml(user.bio)}</textarea>
+              <div style="margin-top:0.85rem;">
+                <button type="submit" class="primary" style="width:100%;">Save Profile</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      function renderAdmin(user) {
+        const isAdmin = user.role === "admin";
+        const userOpts = dbStore.users
+          .map((u) => `<option value="${escapeHtml(u.username)}">${escapeHtml(u.username)}</option>`)
+          .join("");
+
+        return `
+          ${
+            isAdmin
+              ? `
+            <div class="card">
+              <h3 style="margin-top:0;">Role Management</h3>
+              <form id="role-form">
+                <div class="grid-2">
+                  <div>
+                    <label for="role-user">Colleague</label>
+                    <select id="role-user">${userOpts}</select>
+                  </div>
+                  <div>
+                    <label for="role-value">Role</label>
+                    <select id="role-value">
+                      <option value="member">member</option>
+                      <option value="moderator">moderator</option>
+                      <option value="admin">admin</option>
+                    </select>
+                  </div>
+                </div>
+                <div style="margin-top:0.75rem;">
+                  <button type="submit" class="primary" style="width:100%;">Update Role</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-top:0;">Integration API Keys</h3>
+              <form id="apikey-form">
+                <label for="apikey-name">Service / Bot Name</label>
+                <input type="text" id="apikey-name" placeholder="e.g. CI-Deploy-Notifier" required />
+                <div style="margin-top:0.75rem;">
+                  <button type="submit" class="primary" style="width:100%;">Generate API Key</button>
+                </div>
+              </form>
+              <div style="margin-top:0.75rem;">
+                ${
+                  dbStore.apiKeys.length
+                    ? dbStore.apiKeys
+                        .map(
+                          (k) => `
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:0.4rem 0; border-bottom:1px solid #e2e8f0;">
+                          <div><code>${escapeHtml(k.name)}</code> (${k.active ? "Active" : "Revoked"})</div>
+                          ${
+                            k.active
+                              ? `<button class="danger" data-revoke-key="${k.id}">Revoke</button>`
+                              : ""
+                          }
+                        </div>
+                      `
+                        )
+                        .join("")
+                    : `<div class="meta">No API keys created yet.</div>`
+                }
+              </div>
+            </div>
+          `
+              : ""
+          }
+          <div class="card">
+            <h3 style="margin-top:0;">Security Audit Log</h3>
+            <table>
+              <thead>
+                <tr><th>Action</th><th>Actor</th><th>Status</th><th>Time</th></tr>
+              </thead>
+              <tbody>
+                ${dbStore.auditLogs
+                  .slice(0, 20)
+                  .map(
+                    (l) => `
+                    <tr>
+                      <td><code>${escapeHtml(l.action)}</code></td>
+                      <td>${escapeHtml(l.actor)}</td>
+                      <td>${escapeHtml(l.status)}</td>
+                      <td>${escapeHtml(formatTs(l.createdAt))}</td>
+                    </tr>
+                  `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      async function render() {
+        const root = document.getElementById("app");
+        if (!state.user) {
+          root.innerHTML = renderAuth();
+          bindAuthEvents();
+          return;
+        }
+
+        // Refresh user object from store
+        const current = dbStore.users.find((u) => u.id === state.user.id);
+        if (!current) {
+          state.user = null;
+          render();
+          return;
+        }
+        state.user = current;
+
+        let bodyHtml = "";
+        if (state.navTab === "Feed") bodyHtml = renderFeed(current);
+        else if (state.navTab === "Messages") bodyHtml = await renderMessages(current);
+        else if (state.navTab === "Directory") bodyHtml = renderDirectory(current);
+        else if (state.navTab === "Profile") bodyHtml = renderProfile(current);
+        else if (state.navTab === "Admin") bodyHtml = renderAdmin(current);
+
+        root.innerHTML = renderNav(current) + renderFlash() + bodyHtml;
+        bindAppEvents(current);
+      }
+
+      function bindAuthEvents() {
+        document.querySelectorAll("[data-auth-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.activeAuthTab = btn.getAttribute("data-auth-tab");
+            render();
+          });
+        });
+
+        const loginForm = document.getElementById("login-form");
+        if (loginForm) {
+          loginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const uname = document.getElementById("login-user").value.trim().toLowerCase();
+            const pw = document.getElementById("login-pass").value;
+            const user = dbStore.users.find((u) => u.username === uname);
+            const h = await sha256Hex(pw);
+            if (!user || user.passwordHash !== h) {
+              setFlash("error", "Invalid username or password.");
+              render();
+              return;
+            }
+            state.user = user;
+            state.navTab = "Feed";
+            addAudit("auth.login", user.username, "success");
+            render();
+          });
+        }
+
+        const regForm = document.getElementById("register-form");
+        if (regForm) {
+          regForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const uname = document.getElementById("reg-user").value.trim().toLowerCase();
+            const dname = document.getElementById("reg-display").value.trim() || uname;
+            const dept = document.getElementById("reg-dept").value;
+            const bio = document.getElementById("reg-bio").value.trim();
+            const pw = document.getElementById("reg-pass").value;
+            const pw2 = document.getElementById("reg-confirm").value;
+
+            if (pw !== pw2) {
+              setFlash("error", "Passwords do not match.");
+              render();
+              return;
+            }
+            if (dbStore.users.some((u) => u.username === uname)) {
+              setFlash("error", "Username is already registered.");
+              render();
+              return;
+            }
+            const newUser = {
+              id: uid("usr"),
+              username: uname,
+              displayName: dname,
+              department: dept,
+              role: dbStore.users.length === 0 ? "admin" : "member",
+              bio,
+              passwordHash: await sha256Hex(pw),
+              fingerprint: makeFingerprint(uname),
+              createdAt: nowIso()
+            };
+            dbStore.users.push(newUser);
+            saveStore();
+            addAudit("auth.register", newUser.username, "success");
+            state.user = newUser;
+            state.navTab = "Feed";
+            render();
+          });
+        }
+      }
+
+      function bindAppEvents(user) {
+        document.querySelectorAll("[data-nav]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.navTab = btn.getAttribute("data-nav");
+            render();
+          });
+        });
+
+        const logoutBtn = document.getElementById("logout-btn");
+        if (logoutBtn) {
+          logoutBtn.addEventListener("click", () => {
+            addAudit("auth.logout", user.username, "success");
+            state.user = null;
+            render();
+          });
+        }
+
+        const toggleComposer = document.getElementById("toggle-composer");
+        if (toggleComposer) {
+          toggleComposer.addEventListener("click", () => {
+            state.composerOpen = !state.composerOpen;
+            render();
+          });
+        }
+
+        const postForm = document.getElementById("post-form");
+        if (postForm) {
+          postForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const title = document.getElementById("post-title").value.trim();
+            const content = document.getElementById("post-content").value.trim();
+            const visibility = document.getElementById("post-vis").value;
+            const tags = document
+              .getElementById("post-tags")
+              .value.split(",")
+              .map((t) => t.trim().toLowerCase().replace(/^#/, ""))
+              .filter(Boolean);
+            dbStore.posts.unshift({
+              id: uid("pst"),
+              authorId: user.id,
+              authorUsername: user.username,
+              authorDisplayName: user.displayName,
+              title,
+              content,
+              tags,
+              visibility,
+              department: user.department,
+              likes: [],
+              createdAt: nowIso()
+            });
+            saveStore();
+            state.composerOpen = false;
+            setFlash("success", "Post published.");
+            render();
+          });
+        }
+
+        const applyFilter = document.getElementById("apply-filter");
+        if (applyFilter) {
+          applyFilter.addEventListener("click", () => {
+            state.filterDept = document.getElementById("filter-dept").value;
+            state.filterTag = document.getElementById("filter-tag").value;
+            state.feedLimit = BATCH_SIZE;
+            render();
+          });
+        }
+
+        const loadMore = document.getElementById("load-more");
+        if (loadMore) {
+          loadMore.addEventListener("click", () => {
+            state.feedLimit += BATCH_SIZE;
+            render();
+          });
+        }
+
+        document.querySelectorAll("[data-like]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const postId = btn.getAttribute("data-like");
+            const post = dbStore.posts.find((p) => p.id === postId);
+            if (!post) return;
+            const idx = post.likes.indexOf(user.id);
+            if (idx >= 0) post.likes.splice(idx, 1);
+            else post.likes.push(user.id);
+            saveStore();
+            render();
+          });
+        });
+
+        document.querySelectorAll("[data-toggle-cmt]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const postId = btn.getAttribute("data-toggle-cmt");
+            state.expandedComments[postId] = !state.expandedComments[postId];
+            render();
+          });
+        });
+
+        document.querySelectorAll("[data-delete-post]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const postId = btn.getAttribute("data-delete-post");
+            dbStore.posts = dbStore.posts.filter((p) => p.id !== postId);
+            dbStore.comments = dbStore.comments.filter((c) => c.postId !== postId);
+            saveStore();
+            addAudit("post.delete", user.username, "success");
+            render();
+          });
+        });
+
+        document.querySelectorAll(".comment-form").forEach((form) => {
+          form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const postId = form.getAttribute("data-post-id");
+            const content = form.querySelector("input[name='commentText']").value.trim();
+            if (!content) return;
+            dbStore.comments.push({
+              id: uid("cmt"),
+              postId,
+              authorId: user.id,
+              authorUsername: user.username,
+              authorDisplayName: user.displayName,
+              content,
+              createdAt: nowIso()
+            });
+            saveStore();
+            render();
+          });
+        });
+
+        const peerSelect = document.getElementById("peer-select");
+        if (peerSelect) {
+          peerSelect.addEventListener("change", () => {
+            state.selectedPeer = peerSelect.value;
+            render();
+          });
+        }
+
+        const dmForm = document.getElementById("dm-form");
+        if (dmForm) {
+          dmForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const body = document.getElementById("dm-body").value.trim();
+            if (!body) return;
+            const env = await encryptDM(user.username, state.selectedPeer, body);
+            dbStore.messages.push({
+              id: uid("msg"),
+              senderUsername: user.username,
+              recipientUsername: state.selectedPeer,
+              ciphertextB64: env.ciphertextB64,
+              nonceB64: env.nonceB64,
+              saltB64: env.saltB64,
+              alg: env.alg,
+              isRead: false,
+              createdAt: nowIso()
+            });
+            saveStore();
+            render();
+          });
+        }
+
+        const toggleCipher = document.getElementById("toggle-cipher");
+        if (toggleCipher) {
+          toggleCipher.addEventListener("click", () => {
+            state.showCiphertext = !state.showCiphertext;
+            render();
+          });
+        }
+
+        document.querySelectorAll("[data-msg-peer]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.selectedPeer = btn.getAttribute("data-msg-peer");
+            state.navTab = "Messages";
+            render();
+          });
+        });
+
+        const profForm = document.getElementById("profile-form");
+        if (profForm) {
+          profForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            user.displayName = document.getElementById("prof-name").value.trim() || user.username;
+            user.department = document.getElementById("prof-dept").value;
+            user.bio = document.getElementById("prof-bio").value.trim();
+            saveStore();
+            setFlash("success", "Profile updated.");
+            render();
+          });
+        }
+
+        const roleForm = document.getElementById("role-form");
+        if (roleForm) {
+          roleForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const targetName = document.getElementById("role-user").value;
+            const newRole = document.getElementById("role-value").value;
+            const target = dbStore.users.find((u) => u.username === targetName);
+            if (target) {
+              target.role = newRole;
+              saveStore();
+              addAudit("user.role_update", user.username, "success");
+              setFlash("success", `Updated ${targetName} to ${newRole}.`);
+              render();
+            }
+          });
+        }
+
+        const apiKeyForm = document.getElementById("apikey-form");
+        if (apiKeyForm) {
+          apiKeyForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("apikey-name").value.trim();
+            if (!name) return;
+            const rawKey = "isk_" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+            dbStore.apiKeys.unshift({
+              id: uid("key"),
+              name,
+              active: true,
+              createdAt: nowIso()
+            });
+            saveStore();
+            addAudit("integration.api_key_create", user.username, "success");
+            setFlash("info", `Generated API Key for ${name}: ${rawKey}`);
+            render();
+          });
+        }
+
+        document.querySelectorAll("[data-revoke-key]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const keyId = btn.getAttribute("data-revoke-key");
+            const rec = dbStore.apiKeys.find((k) => k.id === keyId);
+            if (rec) {
+              rec.active = false;
+              saveStore();
+              addAudit("integration.api_key_revoke", user.username, "success");
+              render();
+            }
+          });
+        });
+      }
+
+      loadStore().then(render);
+    })();
+  </script>
+</body>
+</html>

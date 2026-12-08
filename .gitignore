@@ -1,0 +1,28 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache and test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Runtime database, server secrets, and generated TLS certs
+data/
+certs/
+*.db
+*.db-shm
+*.db-wal
+.server_secret
+*.pem
+
+# IDE and OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
